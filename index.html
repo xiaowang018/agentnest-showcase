@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="以一场虚构的社区读书会，交互体验 AgentNest 的团队分工、知识引用、手动触发与运维观察。">
+  <meta name="theme-color" content="#f6f3e9">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./demo.css">
+  <script defer src="./demo.js"></script>
+  <title>AgentNest 展示台｜读书会筹备现场</title>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳转到正文</a>
+  <header class="topbar wrap">
+    <a class="brand" href="#top" aria-label="AgentNest 展示台，回到页首"><span class="brand-mark" aria-hidden="true">✳</span><span>AgentNest <small>展示台</small></span></a>
+    <nav class="top-nav" aria-label="体验导航">
+      <a href="#team">团队</a><a href="#knowledge">知识</a><a href="#schedule">计划</a><a href="#ops">运维</a>
+    </nav>
+    <button id="reset-demo" class="button reset" type="button" disabled>重置演示</button>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> 交互展示 <span class="slash">/</span> 01 · 社区读书会</div>
+          <h1 id="hero-title">一场读书会，<br><em>怎么筹备？</em></h1>
+          <p>从分派任务、查找依据，到手动触发和观察积压。用同一场虚构活动，走一遍 AgentNest 的工作流程。</p>
+          <div class="hero-actions"><a class="button primary" href="#team">开始体验 <span aria-hidden="true">↘</span></a><span>四个场景 · 可独立体验</span></div>
+        </div>
+        <div class="hero-board" aria-hidden="true">
+          <div class="board-head"><span><b></b> 活动筹备卡</span><span>CLUB / 01</span></div>
+          <svg class="hero-illustration" viewBox="0 0 420 218" fill="none" focusable="false">
+            <circle cx="211" cy="110" r="92" stroke="#77778c" stroke-dasharray="3 7"/>
+            <path d="M44 109h331M211 17v184" stroke="#77778c" stroke-dasharray="3 6"/>
+            <circle cx="118" cy="109" r="6" fill="#f6c967"/><circle cx="303" cy="109" r="6" fill="#eb907a"/>
+            <path d="M145 66c28-6 50 1 66 16 16-15 38-22 66-16v92c-28-6-50 1-66 16-16-15-38-22-66-16V66Z" fill="#f6c967" stroke="#232438" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M158 53c23-3 42 5 53 18 11-13 30-21 53-18v90c-24-1-43 8-53 20-10-12-29-21-53-20V53Z" fill="#fff2cb" stroke="#232438" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M211 73v87m-41-82c11 1 21 4 30 11m-30 7c11 1 21 4 30 11m-30 7c11 1 21 4 30 11m23-36c9-7 19-10 30-11m-30 29c9-7 19-10 30-11m-30 29c9-7 19-10 30-11" stroke="#232438" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M96 53v19m-9-9h18m222 79v19m-9-9h18" stroke="#f6c967" stroke-width="2" stroke-linecap="round"/>
+            <rect x="54" y="122" width="41" height="15" rx="7.5" stroke="#77778c"/><rect x="327" y="86" width="41" height="15" rx="7.5" stroke="#77778c"/>
+          </svg>
+          <div class="board-foot"><span>12 人</span><span>90 分钟</span><span>4 个场景</span></div>
+        </div>
+      </section>
+      <aside class="simulation" aria-label="模拟边界"><span class="pill">仅为模拟</span><p>人物、场地和运行数据均为虚构。操作只在当前页面内模拟；无后端、不请求模型，也不会保存到浏览器存储。刷新或重置即清空本次操作。</p></aside>
+      <noscript><p class="no-js">JavaScript 已关闭：你仍可阅读场景说明，但无法操作演示。开启 JavaScript 并刷新页面即可体验。</p></noscript>
+      <p id="reset-status" class="sr-only" role="status"></p>
+
+      <section class="workbench" aria-labelledby="workbench-title">
+        <div class="section-heading"><div><div class="eyebrow">DEMO / 01—04</div><h2 id="workbench-title">筹备工作台</h2></div><p>可以从第一步走起，也可以直接跳到任一场景。</p></div>
+        <div class="grid">
+          <article id="team" class="card" aria-labelledby="team-title">
+            <header class="card-heading"><span class="card-number">01</span><div><div class="card-kicker">TEAM RUN</div><h3 id="team-title">看见团队分工</h3></div><span class="tag" id="team-state">未开始</span></header>
+            <p>为 12 人安排一场 90 分钟的读书会。逐步推进，看看协调者如何把任务交给两个成员，再汇总产出。</p>
+            <ol id="team-steps" class="steps">
+              <li><span class="step-index" aria-hidden="true">1</span><span><strong>协调者 · 拆分任务</strong><small>分派议程和物资两项工作</small></span><span class="step-status">待处理</span></li>
+              <li><span class="step-index" aria-hidden="true">2</span><span><strong>议程成员 · 草拟时间表</strong><small>安排签到、讨论与收尾</small></span><span class="step-status">待处理</span></li>
+              <li><span class="step-index" aria-hidden="true">3</span><span><strong>物资成员 · 整理清单</strong><small>核对座椅、纸笔和提示牌</small></span><span class="step-status">待处理</span></li>
+              <li><span class="step-index" aria-hidden="true">4</span><span><strong>协调者 · 汇总方案</strong><small>合并两份产出</small></span><span class="step-status">待处理</span></li>
+            </ol>
+            <div class="output" id="team-output" hidden><strong>汇总结果</strong><ul><li>14:00–14:10 签到与领讨论卡</li><li>14:10–15:20 轮流荐书与分组讨论</li><li>15:20–15:30 自由交换书单并收尾</li><li>物资：12 把椅子、12 张讨论卡、纸笔、签到牌</li></ul></div>
+            <div class="card-controls"><button class="button primary" id="team-next" type="button" disabled>开始运行</button><p id="team-status" class="status" role="status">等待你开始；每次操作只推进一阶段。</p></div>
+          </article>
+
+          <article id="knowledge" class="card" aria-labelledby="knowledge-title">
+            <header class="card-heading"><span class="card-number">02</span><div><div class="card-kicker">KNOWLEDGE</div><h3 id="knowledge-title">沿着引用找原文</h3></div><span class="tag">3 份资料</span></header>
+            <p>搜索内置虚构文档中的关键词，点击引用展开原文。这里只做本地文字匹配，不生成回答。</p>
+            <form class="search" id="knowledge-form">
+              <label for="knowledge-query">资料关键词</label>
+              <div class="search-row"><input id="knowledge-query" type="search" maxlength="100" placeholder="输入场地、签到、纸笔…" disabled><button class="button primary" id="knowledge-submit" type="submit" disabled>搜索</button></div>
+            </form>
+            <div class="query-examples" aria-label="示例关键词"><span>试试</span><button class="chip" type="button" data-query="雨天备用场地" disabled>雨天备用场地</button><button class="chip" type="button" data-query="签到" disabled>签到</button><button class="chip" type="button" data-query="纸笔" disabled>纸笔</button></div>
+            <p id="knowledge-status" class="status" role="status">输入关键词或点击示例开始。</p>
+            <ul id="knowledge-results" class="result-list" aria-label="检索结果"></ul>
+          </article>
+
+          <article id="schedule" class="card" aria-labelledby="schedule-title">
+            <header class="card-heading"><span class="card-number">03</span><div><div class="card-kicker">SCHEDULE</div><h3 id="schedule-title">手动触发计划</h3></div><span class="tag">手动模式</span></header>
+            <p>以下是固定间隔任务的模拟配置。只有点「立即执行」才会增加历史记录，不会在后台计时或自动执行。</p>
+            <div class="schedule-config"><span>计划名称 <strong>读书会准备清单</strong></span><span>配置示例 <strong>每 24 小时</strong></span></div>
+            <div class="card-controls"><button class="button primary" id="schedule-trigger" type="button" disabled>立即执行</button><p id="schedule-status" class="status" role="status">尚无执行记录。</p></div>
+            <h4 class="subheading">执行历史 <small>最近 5 次</small></h4>
+            <ol id="schedule-history" class="result-list" aria-label="执行历史" reversed></ol>
+          </article>
+
+          <article id="ops" class="card" aria-labelledby="ops-title">
+            <header class="card-heading"><span class="card-number">04</span><div><div class="card-kicker">M7 / OPS</div><h3 id="ops-title">观察积压与健康</h3></div><span class="tag">模拟指标</span></header>
+            <p>按次回放虚构队列快照，观察积压变化及对应健康提示。演示中的运行不会改变这些数据，这不是真实监控。</p>
+            <dl class="metrics"><div><dt>最新积压</dt><dd><span id="ops-backlog">3</span><small> 项</small></dd></div><div><dt>观察提示</dt><dd id="ops-health" data-level="ok">平稳</dd></div></dl>
+            <figure class="chart"><figcaption>最近 5 个模拟快照 <span>积压任务数 / 项</span></figcaption><ol id="ops-trend" aria-label="积压趋势"></ol></figure>
+            <p class="rule">模拟规则：连续 3 分钟有排队任务且最早等待均 ≥120 秒，显示持续积压提示。</p>
+            <div class="card-controls"><button class="button primary" id="ops-next" type="button" disabled>下一次观测</button><p id="ops-status" class="status" role="status">等待回放下一份虚构快照。</p></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer wrap"><span><strong>AgentNest</strong> / 公开互动样例</span><span>虚构资料 · 浏览器内模拟</span><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>
